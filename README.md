@@ -5,7 +5,7 @@
 🔗 **Живая версия:** [treflx.github.io/todo-list](https://treflx.github.io/todo-list/)
 
 [Скриншот To-Do]
-<img width="1920" height="1080" alt="Image" src="https://github.com/user-attachments/assets/b9b3f31c-9def-43bb-af83-35903b327b6e" />
+<img width="1920" height="1080" alt="Image" src="[https://github.com/user-attachments/assets/b9b3f31c-9def-43bb-af83-35903b327b6e](https://github.com/TREFLX/todo-list/tree/main)" />
 
 ## ✨ Функционал
 
