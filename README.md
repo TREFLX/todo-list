@@ -1,11 +1,11 @@
-# To-Do List
-
 Минималистичный список задач на чистом JavaScript с сохранением в localStorage.
 
 🔗 **Живая версия:** [treflx.github.io/todo-list](https://treflx.github.io/todo-list/)
 
 [Скриншот To-Do]
-<img width="1920" height="1080" alt="Image" src="https://github.com/user-attachments/assets/b9b3f31c-9def-43bb-af83-35903b327b6e" />
+<img width="1914" height="949" alt="2026-12-27_14-59-45" src="https://github.com/user-attachments/assets/9e6858d6-039c-4302-8590-1dd285353d91" />
+
+
 
 ## ✨ Функционал
 
