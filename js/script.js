@@ -53,7 +53,7 @@ function updateActiveFilter() {
   });
 }
 
-// Функция счетчика выполненых задач
+// Функция счетчика задач
 function updateCounter() {
   const total = tasks.length;
   const done = tasks.filter((t) => t.done).length;
@@ -64,7 +64,7 @@ function updateCounter() {
 function getEmptyMessage() {
   if (currentFilter === "active") return "Все задачи выполнены 🎉";
   if (currentFilter === "done") return "Нет выполненных задач";
-  return "Пока нет задач. Добавь первую!";
+  return "Пока нет задач.";
 }
 
 // Функция вывода задач в список
@@ -115,7 +115,7 @@ form.addEventListener("submit", (event) => {
   render();
 });
 
-// Удаление задач по клику
+// Удаление задач по клику на крестик
 taskList.addEventListener("click", (event) => {
   const deleteBtn = event.target.closest(".entry__drop");
   if (!deleteBtn) return;
@@ -126,20 +126,15 @@ taskList.addEventListener("click", (event) => {
 });
 
 // Обработка выполнено/не выполнено
-taskList.addEventListener("click", (event) => {
-  const taskItem = event.target.closest(".task");
-  if (!taskItem) return;
-  if (event.target.closest(".task__delete")) return;
-
-  const id = taskItem.dataset.id;
-  tasks = tasks.map((task) => {
-    if (task.id === id) {
-      return { ...task, done: !task.done };
-    }
-    return task;
-  });
+taskList.addEventListener("change", function (evt) {
+  if (!evt.target.classList.contains("entry__switch")) return;
+  let li = evt.target.closest(".task");
+  let task = tasks.find((t) => t.id === li.dataset.id);
+  if (!task) return;
+  task.done = evt.target.checked;
+  li.classList.toggle("task--done", task.done);
+  updateCounter();
   saveTasks();
-  render();
 });
 
 // Фильтры задач
@@ -155,10 +150,28 @@ filters.addEventListener("click", (event) => {
 
 //Очистка выполненых задач из списка
 clearBtn.addEventListener("click", () => {
-  const hasDone = tasks.some((task) => task.done);
-  if (!hasDone) return;
-
+  if (!tasks.some((task) => task.done)) return;
   tasks = tasks.filter((task) => !task.done);
+  saveTasks();
+  render();
+});
+
+// Изменение текста задачи по двоейному клику по ней
+taskList.addEventListener("dblclick", (event) => {
+  if (!event.target.classList.contains("entry__label")) return;
+
+  let li = event.target.closest(".task");
+  let task = tasks.find(function (t) {
+    return t.id === li.dataset.id;
+  });
+  if (!task) return;
+
+  let newText = prompt("Новая задача", task.text);
+  if (newText === null) return;
+  newText = newText.trim();
+  if (newText === "") return;
+
+  task.text = newText;
   saveTasks();
   render();
 });
