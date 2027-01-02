@@ -396,3 +396,81 @@ body::after {
     justify-content: center;
   }
 }
+
+.app__search {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--ink);
+  background: #1c1933;
+  outline: none;
+  transition: all 0.25s;
+}
+
+.app__search::placeholder {
+  color: #5b5478;
+}
+
+.app__search:focus {
+  border-color: #a78bfa;
+  background: #221f3d;
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.15);
+}
+.task--removing {
+  opacity: 0;
+  transform: scale(0.9) translateX(20px);
+  transition: all 0.4s ease;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: #1c1933;
+  border: 1px solid #2a2547;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: var(--ink);
+  font-size: 14px;
+  z-index: 100;
+  animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.toast__undo {
+  border: none;
+  background: transparent;
+  color: #c4b5fd;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.25s;
+}
+
+.toast__undo:hover {
+  background: rgba(124, 108, 240, 0.2);
+  color: #fff;
+}
+.toast[hidden] {
+  display: none;
+}

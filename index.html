@@ -21,7 +21,13 @@
         />
         <button type="submit" class="app__add-btn">Добавить</button>
       </form>
-
+      <input
+        type="text"
+        class="app__search"
+        id="search-input"
+        placeholder="Поиск по задачам..."
+        autocomplete="off"
+      />
       <div class="app__filters" id="filters">
         <button class="app__filter app__filter--active" data-filter="all">
           Все
@@ -40,6 +46,10 @@
         </button>
       </footer>
     </main>
+    <div class="toast" id="toast" hidden>
+      <span class="toast__text">Задача удалена</span>
+      <button class="toast__undo" id="toast-undo">Отменить</button>
+    </div>
     <script src="js/script.js"></script>
   </body>
 </html>

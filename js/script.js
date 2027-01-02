@@ -1,5 +1,8 @@
 let tasks = []; //Массив задач
 let currentFilter = "all"; // Текущий фильтр
+let searchQuery = ""; // Поисковый запрос
+let lastDelitedTask = null; // Последняя удаленная задача
+let toastTimer = null; //Таймер скрытия тоста
 
 // Сохранение всех элементов в переменные
 const taskList = document.querySelector("#task-list");
@@ -8,6 +11,9 @@ const counter = document.querySelector("#counter");
 const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-input");
 const clearBtn = document.querySelector("#clear-done");
+const searchInput = document.querySelector("#search-input");
+const toast = document.querySelector("#toast");
+const toastUndo = document.querySelector("#toast-undo");
 
 //Создание дефолтной заглушки
 function defaultTasks() {
@@ -60,19 +66,21 @@ function updateCounter() {
   counter.textContent = `${done}✅ из ${total}⬜`;
 }
 
-// Тектст для пустого списка
-function getEmptyMessage() {
-  if (currentFilter === "active") return "Все задачи выполнены 🎉";
-  if (currentFilter === "done") return "Нет выполненных задач";
-  return "Пока нет задач.";
-}
-
 // Функция вывода задач в список
 function render() {
   taskList.innerHTML = "";
   const filtered = tasks.filter((task) => {
-    if (currentFilter === "active") return !task.done;
-    if (currentFilter === "done") return task.done;
+    // Фильтр по статусу задачи
+    if (currentFilter === "active" && task.done) return false;
+    if (currentFilter === "done" && !task.done) return false;
+    // Фильтр по поиску
+    if (
+      searchQuery &&
+      !task.text.toLowerCase().includes(searchQuery.toLowerCase())
+    ) {
+      return false;
+    }
+
     return true;
   });
 
@@ -119,14 +127,23 @@ form.addEventListener("submit", (event) => {
 taskList.addEventListener("click", (event) => {
   const deleteBtn = event.target.closest(".entry__drop");
   if (!deleteBtn) return;
+
+  const li = deleteBtn.closest(".task");
   const id = deleteBtn.dataset.id;
-  tasks = tasks.filter((task) => task.id !== id);
-  saveTasks();
-  render();
+
+  lastDelitedTask = tasks.find((task) => task.id === id);
+
+  li.classList.add("task--removing");
+  setTimeout(() => {
+    tasks = tasks.filter((task) => task.id !== id);
+    saveTasks();
+    render();
+    showToast();
+  }, 400);
 });
 
 // Обработка выполнено/не выполнено
-taskList.addEventListener("change", function (evt) {
+taskList.addEventListener("change", (evt) => {
   if (!evt.target.classList.contains("entry__switch")) return;
   let li = evt.target.closest(".task");
   let task = tasks.find((t) => t.id === li.dataset.id);
@@ -172,6 +189,42 @@ taskList.addEventListener("dblclick", (event) => {
   if (newText === "") return;
 
   task.text = newText;
+  saveTasks();
+  render();
+});
+
+//Функция поиска задачи
+searchInput.addEventListener("input", (event) => {
+  searchQuery = event.target.value;
+  render();
+});
+
+// Заглушка если задача не найдена по тексту
+function getEmptyMessage() {
+  if (searchQuery) return `Ничего не найдено по запросу «${searchQuery}»`;
+  if (currentFilter === "active") return "Все задачи выполнены 🎉";
+  if (currentFilter === "done") return "Нет выполненных задач";
+  return "Пока задач нету";
+}
+
+// Показать после удаления задачи тост
+function showToast() {
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+    lastDelitedTask = null;
+  }, 5000);
+}
+
+// Кнопка отменить в тосте
+toastUndo.addEventListener("click", (event) => {
+  if (!lastDelitedTask) return;
+
+  tasks.push(lastDelitedTask);
+  lastDelitedTask = null;
+  toast.hidden = true;
+  clearTimeout(toastTimer);
   saveTasks();
   render();
 });
